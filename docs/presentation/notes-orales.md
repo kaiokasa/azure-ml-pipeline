@@ -6,14 +6,14 @@ Ce que chacun dit, slide par slide. Le temps total visé est d’environ 13 minu
 | --- | --- | --- |
 | Omar BOUCHENTOUF | 1, 2, 3, 6, 7 et la première moitié de la 11 | environ 5 min |
 | Mohamed JOURFI | 4, 5 et la seconde moitié de la 11 | environ 3 min |
-| Anas | 8 et 12 | environ 2 min 30 |
+| Anass | 8 et 12 | environ 2 min 30 |
 | Abdou Mohamed Cherif | 9, 10 et 13 | environ 2 min 30 |
 
 ## Slide 1 : titre
 
 Omar, 30 secondes.
 
-Bonjour à tous. Nous sommes l’équipe mlpipe : Mohamed Jourfi, Anas, Abdou Mohamed Cherif et moi, Omar Bouchentouf.
+Bonjour à tous. Nous sommes l’équipe mlpipe : Mohamed Jourfi, Anass Aberkane, Abdou Mohamed Cherif et moi, Omar Bouchentouf.
 
 Notre projet s’appelle « Analyse de sentiments d’avis clients ». Nous avons construit un pipeline de Machine Learning sur Azure qui se déclenche tout seul : on dépose un fichier d’avis, et chaque avis est classé positif ou négatif, puis affiché dans un tableau de bord. Tout tourne sur un compte Azure for Students, avec une limite de 25 dollars.
 
@@ -81,11 +81,11 @@ Omar, 45 secondes.
 
 Chaque résultat est enregistré deux fois : le détail complet dans le stockage, et un résumé dans Cosmos DB, qui est gratuit à notre échelle.
 
-[Montrer la capture.] Le tableau de bord est une simple page web. Il lit les vingt derniers résumés et se met à jour toutes les 30 secondes, sans action de notre part. En haut, le nombre de fichiers et d’avis traités ; au milieu, la part d’avis négatifs par fichier et le temps de traitement ; en bas, les dernières inférences. Anas va maintenant présenter le déploiement.
+[Montrer la capture.] Le tableau de bord est une simple page web. Il lit les vingt derniers résumés et se met à jour toutes les 30 secondes, sans action de notre part. En haut, le nombre de fichiers et d’avis traités ; au milieu, la part d’avis négatifs par fichier et le temps de traitement ; en bas, les dernières inférences. Anass va maintenant présenter le déploiement.
 
 ## Slide 8 : intégration et déploiement continus
 
-Anas, 1 minute 15.
+Anass, 1 minute 15.
 
 Merci. Toute la chaîne est automatisée avec GitHub Actions.
 
@@ -99,7 +99,7 @@ Le second workflow déploie, mais pas tout seul : il attend l’accord d’un me
 
 Abdou Mohamed Cherif, 1 minute.
 
-Merci Anas. L’API et les fonctions envoient toutes leurs traces à Application Insights. Nous suivons sept mesures : les fichiers traités, le nombre d’avis, le temps de réponse du modèle, la durée totale, les erreurs, les rejets et les prédictions de l’API.
+Merci Anass. L’API et les fonctions envoient toutes leurs traces à Application Insights. Nous suivons sept mesures : les fichiers traités, le nombre d’avis, le temps de réponse du modèle, la durée totale, les erreurs, les rejets et les prédictions de l’API.
 
 Nous avons aussi écrit trois requêtes d’analyse : les inférences par heure, les fichiers les plus lents et les codes de réponse HTTP.
 
@@ -125,11 +125,11 @@ Omar puis Mohamed, 1 minute 30.
 
 Omar : Pour le test de charge, nous avons déposé 100 fichiers de 50 avis d’un coup, soit 5 000 avis. Les 100 ont été traités environ 32 secondes après le premier dépôt, sans erreur et sans doublon. Azure a ajouté tout seul 21 copies du dispatcher et 8 du worker. Avec l’outil Locust, 20 utilisateurs simultanés ont envoyé 1 632 requêtes à l’API : aucun échec, et un temps de réponse médian de 6 millisecondes.
 
-Mohamed : Pour le second bonus, nous avons décrit toute l’infrastructure dans un fichier Bicep : 29 ressources Azure. Avant de l’appliquer, nous avons demandé à Azure ce qui changerait : zéro ressource à créer, zéro à supprimer, donc le fichier décrit exactement ce qui tourne. Le redéploiement complet prend 2 minutes en une seule commande, et nous avons retesté le pipeline juste après. Anas va parler des coûts.
+Mohamed : Pour le second bonus, nous avons décrit toute l’infrastructure dans un fichier Bicep : 29 ressources Azure. Avant de l’appliquer, nous avons demandé à Azure ce qui changerait : zéro ressource à créer, zéro à supprimer, donc le fichier décrit exactement ce qui tourne. Le redéploiement complet prend 2 minutes en une seule commande, et nous avons retesté le pipeline juste après. Anass va parler des coûts.
 
 ## Slide 12 : les coûts
 
-Anas, 1 minute.
+Anass, 1 minute.
 
 Le sujet nous donnait 25 dollars au maximum. Nous estimons le coût du projet à environ 35 centimes pour 15 jours.
 
@@ -153,8 +153,8 @@ Ces points ne sont plus sur les slides ; gardez-les en tête pour les questions.
 | --- | --- | --- |
 | Pourquoi la région germanywestcentral ? | L’abonnement étudiant n’autorise que cinq régions. Celle-ci propose Azure Functions en Flex Consumption, et Cosmos DB, Container Apps et les fonctions y ont été créés du premier coup, sans refus de capacité. | Mohamed |
 | Pourquoi ne pas garder l’API toujours active ? | Le réveil coûte une quinzaine de secondes, mais une copie permanente serait facturée en continu. Même en rafale, on reste sous la minute. | Mohamed |
-| Comment évitez-vous les secrets ? | GitHub ne stocke que trois identifiants non sensibles ; la connexion à Azure passe par OIDC, et les fonctions utilisent leur identité managée. | Anas |
-| Quelle difficulté vous a le plus bloqués ? | Le premier déploiement : GitHub présentait un identifiant OIDC dans un format inattendu (erreur AADSTS700213). Nous avons ajouté une seconde information d’identification fédérée. | Anas |
+| Comment évitez-vous les secrets ? | GitHub ne stocke que trois identifiants non sensibles ; la connexion à Azure passe par OIDC, et les fonctions utilisent leur identité managée. | Anass |
+| Quelle difficulté vous a le plus bloqués ? | Le premier déploiement : GitHub présentait un identifiant OIDC dans un format inattendu (erreur AADSTS700213). Nous avons ajouté une seconde information d’identification fédérée. | Anass |
 | Pourquoi des mesures manquaient au début ? | Sur Flex Consumption, une instance peut être mise en pause avant d’envoyer ses mesures. Nous forçons maintenant l’envoi à la fin de chaque exécution. | Abdou Mohamed Cherif |
 | Que se passe-t-il si un fichier est déposé deux fois ? | Le nom et la version du fichier donnent le même identifiant, donc le worker ignore le doublon. | Omar |
 | Qu’est-ce qui n’est pas encore fait ? | Le relevé du coût réel au 15e jour, la vidéo de 5 minutes et la suppression des ressources après la soutenance. | Omar |
