@@ -17,6 +17,7 @@ Un fichier texte d’avis clients (un avis par ligne) déposé dans `input/` pas
 10. [CI/CD et sécurité](#10-cicd-et-sécurité)
 11. [Région, coûts et nettoyage](#11-région-coûts-et-nettoyage)
 12. [Restrictions Azure for Students rencontrées](#12-restrictions-azure-for-students-rencontrées-et-solutions)
+13. [Livrables : vidéo, rapport, soutenance](#13-livrables)
 
 ---
 
@@ -406,3 +407,14 @@ URL publiques :
 | Environnement Container Apps « express » | `ExpressRevisionSuffixNotSupported` sur `az containerapp update --revision-suffix` | Suffixe de révision retiré de `deploy.yml`. La version déployée est prouvée par `GET /version` (`git_sha`). |
 | Flex Consumption : métriques perdues | Les traces `inference_done` arrivent mais pas `pipeline.inferences` (instance gelée avant l’export périodique de 60 s) | `force_flush()` du fournisseur de métriques à la fin de chaque exécution du *worker* et du rejet. Q1 basée sur les traces. |
 | Git Bash (Windows) réécrit les arguments `/…` | `--partition-key-path /fileName`, `--scope /` transformés en chemins Windows | `MSYS_NO_PATHCONV=1` et fonction `winpath` dans `infra/config.sh`. |
+
+## 13. Livrables
+
+| Livrable | Où |
+|---|---|
+| Code, infrastructure, CI/CD | ce dépôt (`model/`, `api/`, `functions/`, `web/`, `infra/`, `.github/workflows/`) |
+| Rapport de coûts | [`docs/cost-report.md`](docs/cost-report.md) (coût réel relevé à J15, preuve de suppression après la soutenance) |
+| Journal de temps | [`docs/time-log.md`](docs/time-log.md) |
+| Rapport de projet | [`reports/projet-pipeline-ml-azure/`](reports/projet-pipeline-ml-azure/) (Markdown et Word) |
+| Soutenance | [`docs/presentation/`](docs/presentation/) (diapositives et notes orales) |
+| Vidéo de démonstration (5 min) | remise avec le rendu, hors du dépôt public : elle montre le portail Azure de l’abonnement. Elle enchaîne le déploiement CI/CD, le dépôt d’un fichier valide puis de fichiers invalides, le tableau de bord mis à jour, Application Insights et l’alerte déclenchée. |

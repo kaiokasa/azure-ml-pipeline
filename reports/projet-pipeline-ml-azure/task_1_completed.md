@@ -1,6 +1,6 @@
 # Rapport de projet : analyse de sentiments d’avis clients
 
-Pipeline de Machine Learning événementiel sur Azure. ECE Paris, module Systèmes distribués et IA, 2026-2027. Encadrante : Dr. BENNAI Soufia. Équipe mlpipe : Omar BOUCHENTOUF, Mohamed JOURFI, Anas, Cherif. Rapport du 28 novembre 2026.
+Pipeline de Machine Learning événementiel sur Azure. ECE Paris, module Systèmes distribués et IA, 2026-2027. Encadrante : Dr. BENNAI Soufia. Équipe mlpipe : Omar BOUCHENTOUF, Mohamed JOURFI, Anas, Abdou Mohamed Cherif. Rapport du 28 novembre 2026.
 
 ## Résumé transmis dans le chat
 
@@ -37,7 +37,7 @@ Le projet a demandé 6,5 heures de travail au total, réparties entre les quatre
 | Omar BOUCHENTOUF | Cadrage du sujet, Functions (dispatcher, worker, recent), tableau de bord, Event Grid et tests de bout en bout, bonus test de charge, vérification finale | 1,75 |
 | Mohamed JOURFI | Modèle, API FastAPI et ses tests, Dockerfile, abonnement et choix de la région, bonus Bicep | 1,5 |
 | Anas | Dépôt GitHub, CI/CD et connexion OIDC, scripts de création de la plateforme, premier déploiement, rapport | 1,75 |
-| Cherif | Alerte et requêtes KQL, démonstration et captures, présentation | 1,5 |
+| Abdou Mohamed Cherif | Alerte et requêtes KQL, démonstration et captures, présentation | 1,5 |
 
 ## Déroulement
 
@@ -213,7 +213,7 @@ Le budget de 25 $ envoie un e-mail à 20, 50 et 80 % de la somme. Il affichait 0
 
 ### Limites
 
-L’API met environ 15 secondes à se réveiller après une période sans trafic ; c’est le prix de ne rien payer au repos. Le coût réel n’est pas encore connu, car Azure affiche les coûts avec 8 à 24 heures de retard. Les noms de famille d’Anas et de Cherif manquent encore dans ce rapport.
+L’API met environ 15 secondes à se réveiller après une période sans trafic ; c’est le prix de ne rien payer au repos. Le coût réel n’est pas encore connu, car Azure affiche les coûts avec 8 à 24 heures de retard. Le nom de famille d’Anas manque encore dans ce rapport.
 
 ### Suivi
 
